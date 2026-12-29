@@ -1,0 +1,29 @@
+name = "docssign"
+main = "src/worker/index.ts"
+compatibility_date = "2026-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+workers_dev = true
+
+# Static Assets (Vite React Frontend)
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Cloudflare D1 SQLite Database Binding
+[[d1_databases]]
+binding = "DB"
+database_name = "docssign-production"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Cloudflare R2 Object Storage Binding for PDF Documents & Certificates
+[[r2_buckets]]
+binding = "DOCUMENTS_BUCKET"
+bucket_name = "docssign-documents"
+
+[vars]
+ENVIRONMENT = "production"
+APP_NAME = "DocsSign Cloudflare Enterprise"
+APP_URL = "https://docssign.pages.dev"
